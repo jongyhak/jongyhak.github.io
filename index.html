@@ -11,15 +11,18 @@
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
   :root {
-    --bg-page: #f8fafc;
-    --header-grad: radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.28) 0%, transparent 50%),
-                   radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.22) 0%, transparent 52%),
-                   linear-gradient(145deg, #090f1d 0%, #162a47 55%, #1e3a5f 100%);
-    --header-sub: #dbeafe;
+    --bg-page: #f1f5f9;
+    --header-grad: radial-gradient(ellipse at 25% 0%, rgba(125, 211, 252, 0.35) 0%, transparent 55%),
+                   radial-gradient(ellipse at 85% 90%, rgba(99, 102, 241, 0.28) 0%, transparent 55%),
+                   linear-gradient(160deg, #050b16 0%, #0f2342 52%, #1d3f6e 100%);
+    --header-sub: #e0f2fe;
+    --ridge-1: rgba(255, 255, 255, 0.06);
+    --ridge-2: rgba(255, 255, 255, 0.11);
+    --ray-color: rgba(186, 230, 253, 0.12);
     --accent-main: #1e3a5f;
     --accent-hover: #1d4ed8;
-    --btn-grad: linear-gradient(180deg, #28374d 0%, #172130 100%);
-    --btn-hover-grad: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    --btn-grad: linear-gradient(180deg, #2b3d59 0%, #162032 100%);
+    --btn-hover-grad: linear-gradient(180deg, #2563eb 0%, #1e40af 100%);
     --badge-bg: #eff6ff;
     --badge-text: #1e40af;
     --badge-border: #dbeafe;
@@ -41,31 +44,45 @@
     padding: 0;
     line-height: 1.75;
     letter-spacing: -0.015em;
-    transition: background-color 0.3s ease;
   }
 
-  /* 상단 3D 공간감 배너 */
+  /* 3D 다층 스테이지 배너 */
   header {
     position: relative;
     overflow: hidden;
     background: var(--header-grad);
     color: #ffffff;
-    padding: 56px 20px 54px;
+    padding: 68px 20px 92px;
     text-align: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow:
-      0 14px 34px -8px rgba(15, 23, 42, 0.28),
-      inset 0 -18px 36px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 18px 40px -10px rgba(15, 23, 42, 0.35);
   }
-  header::after {
-    content: "";
+
+  /* 상단 대각선 볼륨 광선 (God Rays) */
+  .header-rays {
     position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.12) 0%, transparent 62%);
+    inset: -30% -10% 0 -10%;
+    background:
+      repeating-linear-gradient(
+        118deg,
+        transparent 0%,
+        transparent 11%,
+        var(--ray-color) 15%,
+        transparent 21%
+      );
+    filter: blur(18px);
+    opacity: 0.85;
     pointer-events: none;
     z-index: 1;
+    transform-origin: top center;
+    animation: rayBreath 9s ease-in-out infinite alternate;
   }
-  .header-fx {
+  @keyframes rayBreath {
+    0% { opacity: 0.55; transform: scaleX(0.98) translateX(-12px); }
+    100% { opacity: 0.95; transform: scaleX(1.04) translateX(12px); }
+  }
+
+  /* 후경·중경 파티클 캔버스 (텍스트 뒤) */
+  .header-fx-back {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -73,55 +90,103 @@
     pointer-events: none;
     z-index: 2;
   }
+
+  /* 배너 하단 입체 원근 능선 실루엣 */
+  .header-horizon {
+    position: absolute;
+    left: -5%;
+    right: -5%;
+    bottom: -2px;
+    height: 96px;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .header-horizon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* 중앙 타이틀 (유리광 입체 텍스트) */
   .header-content {
     position: relative;
     z-index: 3;
     max-width: 780px;
     margin: 0 auto;
   }
+
+  /* 초근경 아웃포커싱 보케 캔버스 (텍스트 앞 공간) */
+  .header-fx-front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+  }
+
   .season-pill {
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(15, 23, 42, 0.36);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
     font-size: 13.5px;
-    font-weight: 600;
-    padding: 6px 16px;
+    font-weight: 700;
+    padding: 7px 18px;
     border-radius: 999px;
-    margin: 0 auto 16px;
+    margin: 0 auto 18px;
     width: fit-content;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
   header h1 {
-    font-size: 31px;
+    font-size: 33px;
     font-weight: 800;
-    margin: 0 0 13px;
+    margin: 0 0 14px;
     letter-spacing: -0.025em;
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.38), 0 1px 3px rgba(0, 0, 0, 0.3);
+    text-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.45),
+      0 10px 28px rgba(0, 0, 0, 0.5);
   }
   header p {
     font-size: 16.5px;
     color: var(--header-sub);
-    max-width: 720px;
+    max-width: 700px;
     margin: 0 auto;
-    line-height: 1.7;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    line-height: 1.72;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.48);
   }
 
+  /* 배너 위로 살짝 떠올라 겹치는 입체 컨테이너 */
   .container {
-    max-width: 1020px;
-    margin: 0 auto;
-    padding: 38px 20px;
+    position: relative;
+    z-index: 5;
+    max-width: 1040px;
+    margin: -38px auto 0;
+    padding: 0 20px 38px;
   }
+
+  .hero-section-box {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    padding: 28px 26px 32px;
+    margin-bottom: 44px;
+    box-shadow:
+      0 20px 45px -15px rgba(15, 23, 42, 0.14),
+      0 4px 12px rgba(15, 23, 42, 0.05);
+  }
+
   .sec-title {
     font-size: 22px;
     font-weight: 800;
     color: #0f172a;
-    margin: 16px 0 22px;
+    margin: 6px 0 22px;
     padding-left: 13px;
     border-left: 4px solid var(--accent-main);
     letter-spacing: -0.02em;
@@ -130,9 +195,9 @@
   /* 5대 스마트 도구 그리드: PC 2+3 벤토 대칭 배치 */
   .grid-services {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 22px;
-    margin-bottom: 52px;
+    perspective: 1100px;
   }
   @media (min-width: 860px) {
     .grid-services {
@@ -149,29 +214,51 @@
     }
   }
 
-  /* 입체 볼륨감을 살린 카드 디자인 */
+  /* 3D 물리 틸트 + 광원 반사(Glare) 카드 */
   .s-card {
-    background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
     border-radius: 18px;
     padding: 26px 23px;
-    border: 1px solid rgba(203, 213, 225, 0.85);
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    border-bottom: 3px solid rgba(148, 163, 184, 0.45);
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 8px 20px -6px rgba(15, 23, 42, 0.07),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      0 10px 24px -8px rgba(15, 23, 42, 0.1),
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 #ffffff;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.18s ease-out, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .s-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      360px circle at var(--gx, 50%) var(--gy, 0%),
+      rgba(255, 255, 255, 0.85),
+      rgba(59, 130, 246, 0.06) 40%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
   }
   .s-card:hover {
-    transform: translateY(-5px);
     border-color: #94a3b8;
     box-shadow:
-      0 4px 8px rgba(15, 23, 42, 0.05),
-      0 18px 34px -8px rgba(15, 23, 42, 0.13),
+      0 22px 38px -10px rgba(15, 23, 42, 0.18),
+      0 6px 14px rgba(15, 23, 42, 0.06),
       inset 0 1px 0 #ffffff;
   }
+  .s-card:hover::before {
+    opacity: 1;
+  }
+
   .s-badge {
     display: inline-block;
     font-size: 12.5px;
@@ -185,7 +272,6 @@
     background: var(--badge-bg) !important;
     color: var(--badge-text) !important;
     border: 1px solid var(--badge-border);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
   }
   .s-card h3 {
     font-size: 19.5px;
@@ -200,8 +286,8 @@
     margin: 0 0 22px;
     line-height: 1.65;
   }
-  /* 입체 베벨 버튼 */
   .s-btn {
+    position: relative;
     display: block;
     text-align: center;
     padding: 13.5px 16px;
@@ -212,17 +298,14 @@
     font-weight: 700;
     font-size: 15.5px;
     border-radius: 11px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow:
-      0 4px 10px rgba(15, 23, 42, 0.18),
-      inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 14px -3px rgba(15, 23, 42, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
   }
   .s-btn:hover {
     background: var(--btn-hover-grad) !important;
-    box-shadow:
-      0 6px 16px rgba(29, 78, 216, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    box-shadow: 0 10px 20px -4px rgba(29, 78, 216, 0.38);
     transform: translateY(-1px);
   }
 
@@ -235,22 +318,20 @@
   }
   .col-item {
     background: #ffffff;
-    border-radius: 15px;
+    border-radius: 16px;
     padding: 24px 26px;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid var(--accent-main);
-    box-shadow:
-      0 2px 6px rgba(15, 23, 42, 0.03),
-      0 8px 18px -8px rgba(15, 23, 42, 0.06);
+    border: 1px solid #cbd5e1;
+    border-left: 5px solid var(--accent-main);
+    box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.08);
     display: flex;
     flex-direction: column;
     gap: 10px;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
   .col-item:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     border-left-color: var(--accent-hover);
-    box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.11);
+    box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.14);
   }
   .col-item .s-badge {
     background: #f1f5f9 !important;
@@ -290,11 +371,11 @@
   /* 하단 요약 브리핑 */
   .article-card {
     background: #ffffff;
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 30px 26px;
     margin-bottom: 28px;
-    box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06);
-    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.08);
+    border: 1px solid #cbd5e1;
   }
   .article-card h2 {
     font-size: 20.5px;
@@ -319,38 +400,46 @@
     color: #94a3b8;
     padding: 38px 20px;
     font-size: 14px;
-    margin-top: 50px;
+    margin-top: 40px;
   }
   .footer-inner {
-    max-width: 1020px;
+    max-width: 1040px;
     margin: 0 auto;
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 52px 16px 76px; }
+    header h1 { font-size: 26px; }
+    .hero-section-box { padding: 20px 16px 24px; }
   }
 </style>
 <script>
   (function () {
     var THEMES = {
       seollal: {
-        bgPage: '#fdfbf7',
-        headerGrad: 'radial-gradient(circle at 22% 20%, rgba(244, 63, 94, 0.25) 0%, transparent 52%), radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.22) 0%, transparent 50%), linear-gradient(140deg, #161829 0%, #3a1d32 55%, #5c2335 100%)',
+        bgPage: '#f7f3eb',
+        headerGrad: 'radial-gradient(ellipse at 25% 10%, rgba(251, 113, 133, 0.34) 0%, transparent 55%), radial-gradient(ellipse at 80% 85%, rgba(251, 191, 36, 0.28) 0%, transparent 55%), linear-gradient(155deg, #121324 0%, #381a30 52%, #662238 100%)',
         headerSub: '#fce7f3',
+        rayColor: 'rgba(253, 224, 71, 0.13)',
         accentMain: '#582838',
         accentHover: '#9f1239',
-        btnGrad: 'linear-gradient(180deg, #3b2d42 0%, #231b28 100%)',
+        btnGrad: 'linear-gradient(180deg, #43304b 0%, #231829 100%)',
         btnHoverGrad: 'linear-gradient(180deg, #be123c 0%, #881337 100%)',
         badgeBg: '#fdf2f4',
         badgeText: '#881337',
         badgeBorder: '#fbcfe8',
-        footerBg: '#161320',
+        footerBg: '#15121f',
         fx: 'lantern',
         greeting: '🧧 설 명절 특별 테마 · 새해 복 많이 받으시고 늘 건강하세요'
       },
       chuseok: {
-        bgPage: '#fcfaf5',
-        headerGrad: 'radial-gradient(circle at 78% 22%, rgba(253, 224, 71, 0.32) 0%, transparent 45%), radial-gradient(circle at 20% 80%, rgba(217, 119, 6, 0.24) 0%, transparent 52%), linear-gradient(140deg, #171311 0%, #3e2413 55%, #693814 100%)',
+        bgPage: '#f8f4ec',
+        headerGrad: 'radial-gradient(circle at 76% 22%, rgba(253, 224, 71, 0.45) 0%, rgba(245, 158, 11, 0.15) 28%, transparent 55%), linear-gradient(155deg, #120f0e 0%, #3b2212 52%, #6e3b16 100%)',
         headerSub: '#fef3c7',
+        rayColor: 'rgba(253, 224, 71, 0.16)',
         accentMain: '#78350f',
         accentHover: '#b45309',
-        btnGrad: 'linear-gradient(180deg, #3d312a 0%, #241d19 100%)',
+        btnGrad: 'linear-gradient(180deg, #45362e 0%, #241c18 100%)',
         btnHoverGrad: 'linear-gradient(180deg, #d97706 0%, #92400e 100%)',
         badgeBg: '#fffbeb',
         badgeText: '#92400e',
@@ -360,12 +449,13 @@
         greeting: '🌕 한가위 명절 테마 · 보름달처럼 넉넉하고 평안한 추석 보내세요'
       },
       christmas: {
-        bgPage: '#f8faf8',
-        headerGrad: 'radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.28) 0%, transparent 48%), radial-gradient(circle at 82% 78%, rgba(250, 204, 21, 0.2) 0%, transparent 48%), linear-gradient(140deg, #071912 0%, #143d2b 55%, #3b171e 100%)',
+        bgPage: '#f1f5f2',
+        headerGrad: 'radial-gradient(ellipse at 20% 15%, rgba(239, 68, 68, 0.34) 0%, transparent 52%), radial-gradient(ellipse at 82% 80%, rgba(250, 204, 21, 0.25) 0%, transparent 50%), linear-gradient(155deg, #04130d 0%, #113827 52%, #3f151d 100%)',
         headerSub: '#dcfce7',
+        rayColor: 'rgba(254, 240, 138, 0.14)',
         accentMain: '#164e35',
         accentHover: '#991b1b',
-        btnGrad: 'linear-gradient(180deg, #1e4d38 0%, #102e20 100%)',
+        btnGrad: 'linear-gradient(180deg, #1e4d38 0%, #0f2b1e 100%)',
         btnHoverGrad: 'linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%)',
         badgeBg: '#f0fdf4',
         badgeText: '#166534',
@@ -375,12 +465,13 @@
         greeting: '🎄 성탄절 특별 테마 · 가족과 함께 따뜻하고 행복한 성탄절 보내세요'
       },
       yearend: {
-        bgPage: '#f9f9fb',
-        headerGrad: 'radial-gradient(circle at 22% 18%, rgba(251, 191, 36, 0.2) 0%, transparent 48%), radial-gradient(circle at 80% 80%, rgba(129, 140, 248, 0.26) 0%, transparent 52%), linear-gradient(140deg, #090d1c 0%, #1b1b42 55%, #2d235c 100%)',
+        bgPage: '#f3f4f8',
+        headerGrad: 'radial-gradient(ellipse at 22% 12%, rgba(251, 191, 36, 0.28) 0%, transparent 50%), radial-gradient(ellipse at 82% 85%, rgba(129, 140, 248, 0.34) 0%, transparent 55%), linear-gradient(155deg, #070a17 0%, #1a1a45 52%, #332569 100%)',
         headerSub: '#e0e7ff',
+        rayColor: 'rgba(253, 224, 71, 0.13)',
         accentMain: '#312e81',
         accentHover: '#4338ca',
-        btnGrad: 'linear-gradient(180deg, #2b275c 0%, #181538 100%)',
+        btnGrad: 'linear-gradient(180deg, #2f2a66 0%, #171436 100%)',
         btnHoverGrad: 'linear-gradient(180deg, #4f46e5 0%, #3730a3 100%)',
         badgeBg: '#eef2ff',
         badgeText: '#3730a3',
@@ -390,12 +481,13 @@
         greeting: '🌅 송년·새해맞이 테마 · 한 해를 따뜻하게 마무리하고 복된 새해 맞이하세요'
       },
       spring: {
-        bgPage: '#f6faf8',
-        headerGrad: 'radial-gradient(circle at 80% 20%, rgba(244, 114, 182, 0.26) 0%, transparent 50%), radial-gradient(circle at 18% 80%, rgba(52, 211, 153, 0.22) 0%, transparent 50%), linear-gradient(140deg, #0d241f 0%, #18473c 55%, #235c4e 100%)',
-        headerSub: '#d1fae5',
+        bgPage: '#f3f7f5',
+        headerGrad: 'radial-gradient(ellipse at 78% 12%, rgba(244, 114, 182, 0.42) 0%, transparent 55%), radial-gradient(ellipse at 18% 85%, rgba(52, 211, 153, 0.3) 0%, transparent 55%), linear-gradient(155deg, #0b221d 0%, #16463b 50%, #276757 100%)',
+        headerSub: '#ecfdf5',
+        rayColor: 'rgba(255, 228, 236, 0.18)',
         accentMain: '#1f5c4e',
         accentHover: '#0f766e',
-        btnGrad: 'linear-gradient(180deg, #215246 0%, #12332b 100%)',
+        btnGrad: 'linear-gradient(180deg, #22574a 0%, #113028 100%)',
         btnHoverGrad: 'linear-gradient(180deg, #0d9488 0%, #0f766e 100%)',
         badgeBg: '#ecfdf5',
         badgeText: '#065f46',
@@ -405,12 +497,13 @@
         greeting: '🌸 화사한 봄 시즌 · 흩날리는 봄꽃처럼 활기찬 하루 보내세요'
       },
       summer: {
-        bgPage: '#f4f9fd',
-        headerGrad: 'radial-gradient(circle at 25% 15%, rgba(56, 189, 248, 0.32) 0%, transparent 50%), radial-gradient(circle at 78% 82%, rgba(20, 184, 166, 0.24) 0%, transparent 52%), linear-gradient(140deg, #06182c 0%, #0b3c66 55%, #0369a1 100%)',
+        bgPage: '#eff6fc',
+        headerGrad: 'radial-gradient(ellipse at 28% 8%, rgba(56, 189, 248, 0.42) 0%, transparent 54%), radial-gradient(ellipse at 80% 85%, rgba(45, 212, 191, 0.3) 0%, transparent 54%), linear-gradient(155deg, #041324 0%, #083b66 52%, #0272ab 100%)',
         headerSub: '#e0f2fe',
+        rayColor: 'rgba(186, 230, 253, 0.18)',
         accentMain: '#075985',
         accentHover: '#0284c7',
-        btnGrad: 'linear-gradient(180deg, #134670 0%, #0a2942 100%)',
+        btnGrad: 'linear-gradient(180deg, #134a78 0%, #092740 100%)',
         btnHoverGrad: 'linear-gradient(180deg, #0284c7 0%, #0369a1 100%)',
         badgeBg: '#f0f9ff',
         badgeText: '#075985',
@@ -420,12 +513,13 @@
         greeting: '🌊 시원한 여름 시즌 · 무더위 속 수분 보충과 건강 유의하세요'
       },
       autumn: {
-        bgPage: '#faf7f4',
-        headerGrad: 'radial-gradient(circle at 78% 20%, rgba(251, 146, 60, 0.28) 0%, transparent 50%), radial-gradient(circle at 20% 82%, rgba(220, 38, 38, 0.2) 0%, transparent 50%), linear-gradient(140deg, #1c110c 0%, #4a2718 55%, #6e3b23 100%)',
-        headerSub: '#fed7aa',
+        bgPage: '#f7f3ee',
+        headerGrad: 'radial-gradient(ellipse at 78% 15%, rgba(251, 146, 60, 0.4) 0%, transparent 54%), radial-gradient(ellipse at 18% 85%, rgba(239, 68, 68, 0.26) 0%, transparent 52%), linear-gradient(155deg, #180e09 0%, #4d2615 52%, #7c3f20 100%)',
+        headerSub: '#ffedd5',
+        rayColor: 'rgba(254, 215, 170, 0.16)',
         accentMain: '#633722',
         accentHover: '#9a3412',
-        btnGrad: 'linear-gradient(180deg, #4a3023 0%, #2b1b14 100%)',
+        btnGrad: 'linear-gradient(180deg, #523426 0%, #2b1a13 100%)',
         btnHoverGrad: 'linear-gradient(180deg, #c2410c 0%, #9a3412 100%)',
         badgeBg: '#fff7ed',
         badgeText: '#9a3412',
@@ -435,13 +529,14 @@
         greeting: '🍁 깊어가는 가을 시즌 · 환절기 일교차에 건강 유의하세요'
       },
       winter: {
-        bgPage: '#f8fafc',
-        headerGrad: 'radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.28) 0%, transparent 50%), radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.22) 0%, transparent 52%), linear-gradient(145deg, #090f1d 0%, #162a47 55%, #1e3a5f 100%)',
-        headerSub: '#dbeafe',
+        bgPage: '#f1f5f9',
+        headerGrad: 'radial-gradient(ellipse at 25% 0%, rgba(125, 211, 252, 0.35) 0%, transparent 55%), radial-gradient(ellipse at 85% 90%, rgba(99, 102, 241, 0.28) 0%, transparent 55%), linear-gradient(160deg, #050b16 0%, #0f2342 52%, #1d3f6e 100%)',
+        headerSub: '#e0f2fe',
+        rayColor: 'rgba(186, 230, 253, 0.14)',
         accentMain: '#1e3a5f',
         accentHover: '#1d4ed8',
-        btnGrad: 'linear-gradient(180deg, #28374d 0%, #172130 100%)',
-        btnHoverGrad: 'linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%)',
+        btnGrad: 'linear-gradient(180deg, #2b3d59 0%, #162032 100%)',
+        btnHoverGrad: 'linear-gradient(180deg, #2563eb 0%, #1e40af 100%)',
         badgeBg: '#eff6ff',
         badgeText: '#1e40af',
         badgeBorder: '#dbeafe',
@@ -476,17 +571,12 @@
         var lMonth = parseInt(mRaw, 10);
         var lDay = parseInt(dRaw, 10);
 
-        if ((lMonth === 12 && lDay >= 28) || (!isLeap && lMonth === 1 && lDay <= 3)) {
-          return 'seollal';
-        }
-        if (!isLeap && lMonth === 8 && lDay >= 13 && lDay <= 17) {
-          return 'chuseok';
-        }
+        if ((lMonth === 12 && lDay >= 28) || (!isLeap && lMonth === 1 && lDay <= 3)) return 'seollal';
+        if (!isLeap && lMonth === 8 && lDay >= 13 && lDay <= 17) return 'chuseok';
       } catch (e) {}
 
       if (sMonth === 12 && sDay >= 20 && sDay <= 25) return 'christmas';
       if ((sMonth === 12 && sDay >= 26) || (sMonth === 1 && sDay <= 3)) return 'yearend';
-
       if (sMonth >= 3 && sMonth <= 5) return 'spring';
       if (sMonth >= 6 && sMonth <= 8) return 'summer';
       if (sMonth >= 9 && sMonth <= 11) return 'autumn';
@@ -499,6 +589,7 @@
     root.setProperty('--bg-page', t.bgPage);
     root.setProperty('--header-grad', t.headerGrad);
     root.setProperty('--header-sub', t.headerSub);
+    root.setProperty('--ray-color', t.rayColor);
     root.setProperty('--accent-main', t.accentMain);
     root.setProperty('--accent-hover', t.accentHover);
     root.setProperty('--btn-grad', t.btnGrad);
@@ -508,16 +599,216 @@
     root.setProperty('--badge-border', t.badgeBorder);
     root.setProperty('--footer-bg', t.footerBg);
 
-    /* 3D 원근 투영 & 아웃포커싱(보케) 파티클 엔진 */
-    function startRealistic3DHeader(fxType) {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-      }
-      var canvas = document.getElementById('header-fx');
-      var header = canvas ? canvas.parentElement : null;
-      if (!canvas || !header || !canvas.getContext) return;
+    /* 고해상도 3D 프리렌더 스프라이트 생성기 (실제 DOF 가우시안 블러 + 입체 음영) */
+    function buildSprites(fxType) {
+      var cache = {};
 
-      var ctx = canvas.getContext('2d');
+      function makeCanvas(sz) {
+        var c = document.createElement('canvas');
+        c.width = sz;
+        c.height = sz;
+        return c;
+      }
+
+      // 벚꽃잎 스프라이트 (선명한 중경용 & 아웃포커싱 블러 초근경용)
+      function createPetalSprite(blurPx, cTop, cMid, cBase) {
+        var sz = 128;
+        var c = makeCanvas(sz);
+        var g = c.getContext('2d');
+        g.save();
+        try { if (blurPx > 0) g.filter = 'blur(' + blurPx + 'px)'; } catch (e) {}
+        g.translate(sz / 2, sz / 2);
+
+        if (blurPx === 0) {
+          g.shadowColor = 'rgba(0, 0, 0, 0.28)';
+          g.shadowBlur = 8;
+          g.shadowOffsetY = 4;
+        }
+
+        var r = 40;
+        var grad = g.createRadialGradient(-r * 0.25, -r * 0.3, r * 0.1, 0, 0, r * 1.15);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.38, cTop);
+        grad.addColorStop(0.78, cMid);
+        grad.addColorStop(1, cBase);
+        g.fillStyle = grad;
+
+        g.beginPath();
+        g.moveTo(0, r * 1.05);
+        g.bezierCurveTo(-r * 1.05, r * 0.4, -r * 0.95, -r * 0.78, -r * 0.24, -r * 1.05);
+        g.lineTo(0, -r * 0.74);
+        g.lineTo(r * 0.24, -r * 1.05);
+        g.bezierCurveTo(r * 0.95, -r * 0.78, r * 1.05, r * 0.4, 0, r * 1.05);
+        g.fill();
+
+        // 꽃잎 중앙 입체 주름 결
+        g.shadowColor = 'transparent';
+        g.strokeStyle = 'rgba(244, 114, 182, 0.35)';
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(0, r * 0.85);
+        g.quadraticCurveTo(r * 0.1, 0, 0, -r * 0.55);
+        g.stroke();
+        g.restore();
+        return c;
+      }
+
+      // 6각 입체 얼음 눈결정 스프라이트
+      function createSnowCrystalSprite(blurPx) {
+        var sz = 128;
+        var c = makeCanvas(sz);
+        var g = c.getContext('2d');
+        g.save();
+        try { if (blurPx > 0) g.filter = 'blur(' + blurPx + 'px)'; } catch (e) {}
+        g.translate(sz / 2, sz / 2);
+
+        if (blurPx === 0) {
+          g.shadowColor = 'rgba(186, 230, 253, 0.75)';
+          g.shadowBlur = 10;
+        }
+
+        var arm = 42;
+        g.strokeStyle = '#ffffff';
+        g.lineCap = 'round';
+
+        for (var k = 0; k < 6; k++) {
+          g.lineWidth = 3.2;
+          g.beginPath();
+          g.moveTo(0, 0);
+          g.lineTo(0, -arm);
+          g.stroke();
+
+          g.lineWidth = 2.2;
+          g.beginPath();
+          g.moveTo(0, -arm * 0.42);
+          g.lineTo(-arm * 0.24, -arm * 0.62);
+          g.moveTo(0, -arm * 0.42);
+          g.lineTo(arm * 0.24, -arm * 0.62);
+          g.moveTo(0, -arm * 0.72);
+          g.lineTo(-arm * 0.18, -arm * 0.88);
+          g.moveTo(0, -arm * 0.72);
+          g.lineTo(arm * 0.18, -arm * 0.88);
+          g.stroke();
+          g.rotate(Math.PI / 3);
+        }
+
+        var core = g.createRadialGradient(0, 0, 1, 0, 0, 12);
+        core.addColorStop(0, '#ffffff');
+        core.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = core;
+        g.beginPath();
+        g.arc(0, 0, 12, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+        return c;
+      }
+
+      // 소프트 입체 눈송이 / 카메라 보케 구슬
+      function createBokehSprite(rCol, gCol, bCol, hasRing) {
+        var sz = 128;
+        var c = makeCanvas(sz);
+        var g = c.getContext('2d');
+        var rad = 54;
+        var grad = g.createRadialGradient(sz * 0.42, sz * 0.42, 2, sz / 2, sz / 2, rad);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+        grad.addColorStop(0.35, 'rgba(' + rCol + ',' + gCol + ',' + bCol + ', 0.65)');
+        grad.addColorStop(0.78, 'rgba(' + rCol + ',' + gCol + ',' + bCol + ', 0.22)');
+        grad.addColorStop(1, 'rgba(' + rCol + ',' + gCol + ',' + bCol + ', 0)');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(sz / 2, sz / 2, rad, 0, Math.PI * 2);
+        g.fill();
+
+        if (hasRing) {
+          g.strokeStyle = 'rgba(' + rCol + ',' + gCol + ',' + bCol + ', 0.32)';
+          g.lineWidth = 2;
+          g.beginPath();
+          g.arc(sz / 2, sz / 2, rad * 0.82, 0, Math.PI * 2);
+          g.stroke();
+        }
+        return c;
+      }
+
+      // 5갈래 실제 단풍잎 스프라이트
+      function createMapleSprite(blurPx, c1, c2) {
+        var sz = 128;
+        var c = makeCanvas(sz);
+        var g = c.getContext('2d');
+        g.save();
+        try { if (blurPx > 0) g.filter = 'blur(' + blurPx + 'px)'; } catch (e) {}
+        g.translate(sz / 2, sz / 2);
+
+        if (blurPx === 0) {
+          g.shadowColor = 'rgba(0,0,0,0.32)';
+          g.shadowBlur = 8;
+          g.shadowOffsetY = 4;
+        }
+
+        var grad = g.createLinearGradient(-38, -42, 38, 42);
+        grad.addColorStop(0, c1);
+        grad.addColorStop(1, c2);
+        g.fillStyle = grad;
+
+        g.beginPath();
+        g.moveTo(0, -46);
+        g.lineTo(10, -22);
+        g.lineTo(38, -28);
+        g.lineTo(20, -4);
+        g.lineTo(42, 14);
+        g.lineTo(14, 18);
+        g.lineTo(6, 36);
+        g.lineTo(0, 26);
+        g.lineTo(-6, 36);
+        g.lineTo(-14, 18);
+        g.lineTo(-42, 14);
+        g.lineTo(-20, -4);
+        g.lineTo(-38, -28);
+        g.lineTo(-10, -22);
+        g.closePath();
+        g.fill();
+
+        g.shadowColor = 'transparent';
+        g.strokeStyle = 'rgba(255, 237, 213, 0.55)';
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(0, -34); g.lineTo(0, 44);
+        g.moveTo(0, 4); g.lineTo(26, -18);
+        g.moveTo(0, 4); g.lineTo(-26, -18);
+        g.stroke();
+        g.restore();
+        return c;
+      }
+
+      cache.petalSharpA = createPetalSprite(0, '#ffe4ec', '#f9a8d4', '#f472b6');
+      cache.petalSharpB = createPetalSprite(0, '#fff1f5', '#fbcfe8', '#f9a8d4');
+      cache.petalBlur = createPetalSprite(5.5, '#ffe4ec', '#f9a8d4', '#f472b6');
+
+      cache.crystalSharp = createSnowCrystalSprite(0);
+      cache.crystalBlur = createSnowCrystalSprite(4.5);
+      cache.snowBokeh = createBokehSprite(219, 234, 254, true);
+
+      cache.mapleSharpA = createMapleSprite(0, '#fb923c', '#b91c1c');
+      cache.mapleSharpB = createMapleSprite(0, '#facc15', '#d97706');
+      cache.mapleBlur = createMapleSprite(5.5, '#fb923c', '#c2410c');
+
+      cache.goldOrb = createBokehSprite(253, 224, 71, true);
+      cache.cyanOrb = createBokehSprite(125, 211, 252, true);
+
+      return cache;
+    }
+
+    /* 듀얼 캔버스(후경 + 초근경) 3D 시차 엔진 */
+    function initDual3DStage(fxType) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var backCanvas = document.getElementById('header-fx-back');
+      var frontCanvas = document.getElementById('header-fx-front');
+      var horizonEl = document.getElementById('header-horizon');
+      var header = backCanvas ? backCanvas.parentElement : null;
+      if (!backCanvas || !frontCanvas || !header) return;
+
+      var bCtx = backCanvas.getContext('2d');
+      var fCtx = frontCanvas.getContext('2d');
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var width = 0;
       var height = 0;
@@ -525,386 +816,215 @@
       function resize() {
         width = header.clientWidth;
         height = header.clientHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        backCanvas.width = Math.floor(width * dpr);
+        backCanvas.height = Math.floor(height * dpr);
+        frontCanvas.width = Math.floor(width * dpr);
+        frontCanvas.height = Math.floor(height * dpr);
+        bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       resize();
       window.addEventListener('resize', resize);
 
-      // 마우스 시차(Parallax) 인터랙션
-      var targetParallaxX = 0;
-      var targetParallaxY = 0;
-      var parallaxX = 0;
-      var parallaxY = 0;
+      var sprites = buildSprites(fxType);
 
+      var targetPX = 0, targetPY = 0, px = 0, py = 0;
       header.addEventListener('mousemove', function (e) {
-        var rect = header.getBoundingClientRect();
-        var nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) - 0.5;
-        var ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) - 0.5;
-        targetParallaxX = nx * 28;
-        targetParallaxY = ny * 14;
+        var r = header.getBoundingClientRect();
+        targetPX = (((e.clientX - r.left) / Math.max(r.width, 1)) - 0.5) * 44;
+        targetPY = (((e.clientY - r.top) / Math.max(r.height, 1)) - 0.5) * 22;
       });
       header.addEventListener('mouseleave', function () {
-        targetParallaxX = 0;
-        targetParallaxY = 0;
+        targetPX = 0;
+        targetPY = 0;
       });
 
       var isMobile = width < 640;
-      var totalCount = isMobile ? 38 : 64;
-      var particles = [];
-      var stars = [];
+      var backCount = isMobile ? 28 : 48;
+      var frontCount = isMobile ? 4 : 7;
+      var backList = [];
+      var frontList = [];
 
-      // 원경 배경 반짝이는 별빛 레이어 (야간/겨울/명절 깊이감 보강)
-      if (fxType !== 'petal') {
-        var starCount = isMobile ? 18 : 32;
-        for (var s = 0; s < starCount; s++) {
-          stars.push({
-            rx: Math.random(),
-            ry: Math.random() * 0.88,
-            r: 0.6 + Math.random() * 1.3,
-            twinkle: Math.random() * Math.PI * 2,
-            speed: 0.015 + Math.random() * 0.03
-          });
-        }
+      function pickKind() {
+        if (fxType === 'yearend_mix') return Math.random() < 0.55 ? 'lantern' : 'xmas_snow';
+        return fxType;
       }
 
-      var petalPalettes = [
-        { front: '#ffe4ec', back: '#f9a8d4', edge: '#ffffff' },
-        { front: '#ffd6e4', back: '#f472b6', edge: '#fff1f5' },
-        { front: '#fff0f5', back: '#fbcfe8', edge: '#ffffff' }
-      ];
-      var leafPalettes = [
-        { front: '#fb923c', back: '#c2410c', vein: '#fed7aa' },
-        { front: '#f59e0b', back: '#b45309', vein: '#fef08a' },
-        { front: '#ef4444', back: '#991b1b', vein: '#fca5a5' }
-      ];
-
-      // z: 0.15(아주 먼 원경) ~ 1.0(카메라 렌즈 바로 앞 근경 보케)
-      function spawnParticle(initial) {
-        // 원경 45%, 중경(선명한 초점 영역) 40%, 근경(대형 렌즈 보케) 15% 비율로 입체 배치
-        var rollTier = Math.random();
-        var z = rollTier < 0.45
-          ? (0.16 + Math.random() * 0.28)
-          : (rollTier < 0.86 ? (0.45 + Math.random() * 0.33) : (0.82 + Math.random() * 0.22));
-
-        var kind = fxType;
-        if (fxType === 'yearend_mix') {
-          kind = Math.random() < 0.55 ? 'lantern' : 'xmas_snow';
-        }
+      function spawn(isForeground, initial) {
+        var kind = pickKind();
+        var z = isForeground
+          ? (0.88 + Math.random() * 0.25)
+          : (Math.random() < 0.45 ? (0.18 + Math.random() * 0.28) : (0.48 + Math.random() * 0.34));
 
         var isUpward = (kind === 'lantern' || kind === 'firefly');
-        var baseSize = 3;
-        if (kind === 'petal') baseSize = 8.5;
-        else if (kind === 'leaf') baseSize = 9.5;
-        else if (kind === 'lantern') baseSize = 9.0;
-        else if (kind === 'firefly') baseSize = 5.5;
-        else baseSize = 5.2; // snow
 
-        var size = baseSize * (0.35 + z * 1.35);
-        var speedY = isUpward
-          ? -(0.18 + z * 0.65) * (0.8 + Math.random() * 0.4)
-          : (0.28 + z * 1.15) * (0.8 + Math.random() * 0.4);
+        // 이전 대비 스케일 대폭 확대: 원경 10~16px, 중경 24~38px, 초근경 보케 58~92px
+        var drawSize;
+        if (isForeground) {
+          drawSize = (isMobile ? 48 : 64) + Math.random() * 28;
+        } else if (z < 0.45) {
+          drawSize = 9 + z * 18;
+        } else {
+          drawSize = 20 + z * 24;
+        }
 
-        var speedX = (kind === 'petal' || kind === 'leaf')
-          ? (0.25 + z * 0.85)
-          : (-0.18 + Math.random() * 0.36) * (0.4 + z);
+        var vy = isUpward
+          ? -(0.28 + z * 0.95)
+          : (0.42 + z * 1.45);
+        var vx = (kind === 'petal' || kind === 'leaf')
+          ? (0.45 + z * 1.35)
+          : (-0.25 + Math.random() * 0.5) * (0.5 + z);
 
-        var startY = initial
-          ? Math.random() * (height || 230)
-          : (isUpward ? (height + size * 3) : (-size * 3));
+        var sprite;
+        if (kind === 'petal') {
+          sprite = isForeground || z < 0.36
+            ? sprites.petalBlur
+            : (Math.random() < 0.5 ? sprites.petalSharpA : sprites.petalSharpB);
+        } else if (kind === 'leaf') {
+          sprite = isForeground || z < 0.36
+            ? sprites.mapleBlur
+            : (Math.random() < 0.5 ? sprites.mapleSharpA : sprites.mapleSharpB);
+        } else if (kind === 'firefly') {
+          sprite = sprites.cyanOrb;
+        } else if (kind === 'lantern') {
+          sprite = sprites.goldOrb;
+        } else {
+          if (kind === 'xmas_snow' && Math.random() < 0.24) {
+            sprite = sprites.goldOrb;
+          } else if (isForeground) {
+            sprite = Math.random() < 0.5 ? sprites.snowBokeh : sprites.crystalBlur;
+          } else {
+            sprite = z > 0.46 ? sprites.crystalSharp : sprites.snowBokeh;
+          }
+        }
 
         return {
           kind: kind,
+          sprite: sprite,
+          isForeground: isForeground,
           z: z,
-          x: Math.random() * ((width || 900) + 80) - 40,
-          y: startY,
-          size: size,
-          vy: speedY,
-          vx: speedX,
-          // 3D 회전각 (Yaw / Pitch / Roll)
+          size: drawSize,
+          x: Math.random() * ((width || 1000) + 120) - 60,
+          y: initial
+            ? Math.random() * (height || 260)
+            : (isUpward ? (height + drawSize) : -drawSize),
+          vx: vx,
+          vy: vy,
           yaw: Math.random() * Math.PI * 2,
           pitch: Math.random() * Math.PI * 2,
           roll: Math.random() * Math.PI * 2,
-          vYaw: (-0.02 + Math.random() * 0.04) * (0.5 + z * 0.7),
-          vPitch: (0.022 + Math.random() * 0.038) * (0.6 + z * 0.5),
-          vRoll: (0.015 + Math.random() * 0.03),
-          swayPhase: Math.random() * Math.PI * 2,
-          swaySpeed: 0.012 + Math.random() * 0.022,
-          isCrystal: (z >= 0.42 && z <= 0.80 && Math.random() < 0.52),
-          isGold: (kind === 'xmas_snow' && Math.random() < 0.25),
-          pPalette: petalPalettes[Math.floor(Math.random() * petalPalettes.length)],
-          lPalette: leafPalettes[Math.floor(Math.random() * leafPalettes.length)]
+          vYaw: (-0.022 + Math.random() * 0.044),
+          vPitch: 0.025 + Math.random() * 0.04,
+          vRoll: 0.015 + Math.random() * 0.03,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.015 + Math.random() * 0.025,
+          alpha: isForeground ? (0.30 + Math.random() * 0.18) : (0.42 + z * 0.55)
         };
       }
 
-      for (var i = 0; i < totalCount; i++) {
-        particles.push(spawnParticle(true));
-      }
-      // Z축 정렬 (먼 원경부터 먼저 그리고 가까운 근경이 위를 덮도록 정렬)
-      particles.sort(function (a, b) { return a.z - b.z; });
+      for (var i = 0; i < backCount; i++) backList.push(spawn(false, true));
+      backList.sort(function (a, b) { return a.z - b.z; });
+      for (var j = 0; j < frontCount; j++) frontList.push(spawn(true, true));
 
-      // 1) 리얼 3D 눈송이 (원경 소프트 눈 + 중경 6각 얼음 결정체 & 입체 구형 눈 + 근경 아웃포커싱 보케)
-      function renderSnow3D(p, drawX, drawY) {
-        ctx.save();
-        ctx.translate(drawX, drawY);
+      var clock = 0;
 
-        if (p.isGold) {
-          // 입체 4각 별빛 글로우
-          var pulse = 0.72 + Math.sin(p.swayPhase * 2.2) * 0.28;
-          var rGlow = p.size * 2.1;
-          var gGrad = ctx.createRadialGradient(0, 0, 0, 0, 0, rGlow);
-          gGrad.addColorStop(0, 'rgba(255, 253, 230, ' + (0.95 * pulse) + ')');
-          gGrad.addColorStop(0.35, 'rgba(253, 224, 71, ' + (0.55 * pulse) + ')');
-          gGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
-          ctx.fillStyle = gGrad;
-          ctx.beginPath();
-          ctx.arc(0, 0, rGlow, 0, Math.PI * 2);
-          ctx.fill();
+      function updateAndDraw(ctx, list, parallaxFactor) {
+        var gust = Math.sin(clock) * 0.45;
+        for (var i = 0; i < list.length; i++) {
+          var p = list[i];
+          var isUp = (p.kind === 'lantern' || p.kind === 'firefly');
 
-          // 십자 빛망울 침
-          ctx.strokeStyle = 'rgba(255, 255, 240, ' + (0.75 * pulse) + ')';
-          ctx.lineWidth = Math.max(0.8, p.size * 0.16);
-          var spike = p.size * 1.45;
-          ctx.beginPath();
-          ctx.moveTo(-spike, 0); ctx.lineTo(spike, 0);
-          ctx.moveTo(0, -spike); ctx.lineTo(0, spike);
-          ctx.stroke();
+          p.sway += p.swaySpeed;
+          p.yaw += p.vYaw;
+          p.pitch += p.vPitch;
+          p.roll += p.vRoll;
+
+          p.x += p.vx + Math.sin(p.sway) * (0.4 + p.z * 0.7) + gust * p.z;
+          p.y += p.vy;
+
+          var pad = p.size + 30;
+          if (!isUp && p.y > height + pad) {
+            var nb = spawn(p.isForeground, false);
+            nb.z = p.z;
+            list[i] = nb;
+            continue;
+          }
+          if (isUp && p.y < -pad) {
+            var nu = spawn(p.isForeground, false);
+            nu.z = p.z;
+            list[i] = nu;
+            continue;
+          }
+          if (p.x > width + pad) p.x = -pad + 5;
+          if (p.x < -pad) p.x = width + pad - 5;
+
+          var dx = p.x + px * (p.z - 0.3) * parallaxFactor;
+          var dy = p.y + py * (p.z - 0.3) * parallaxFactor;
+
+          ctx.save();
+          ctx.translate(dx, dy);
+          ctx.rotate(p.yaw);
+
+          // 꽃잎·단풍·눈결정은 공중에서 3D 회전하며 납작해졌다 펼쳐지는 원근 스케일 적용
+          if (p.kind === 'petal' || p.kind === 'leaf') {
+            var sx = 0.65 + Math.abs(Math.sin(p.roll)) * 0.35;
+            var sy = Math.max(0.22, Math.abs(Math.cos(p.pitch)));
+            ctx.scale(sx, sy);
+          } else if (p.sprite === sprites.crystalSharp) {
+            ctx.scale(0.55 + Math.abs(Math.cos(p.pitch)) * 0.45, 1);
+          }
+
+          var pulse = (p.kind === 'lantern' || p.kind === 'firefly')
+            ? (0.76 + Math.sin(p.sway * 1.8) * 0.24)
+            : 1;
+          ctx.globalAlpha = Math.min(1, p.alpha * pulse);
+          ctx.drawImage(p.sprite, -p.size / 2, -p.size / 2, p.size, p.size);
           ctx.restore();
-          return;
         }
-
-        // 카메라 바로 앞 근경(z > 0.8) 또는 아주 먼 원경(z < 0.35): 부드러운 아웃포커싱 렌즈 보케 & 입체 구체
-        if (!p.isCrystal) {
-          var alpha = p.z > 0.82 ? 0.32 : (0.28 + p.z * 0.62);
-          var rad = p.z > 0.82 ? p.size * 1.65 : p.size;
-          // 좌상단 하이라이트 오프셋으로 입체 구형 명암 표현
-          var hlOffset = -rad * 0.28;
-          var sGrad = ctx.createRadialGradient(hlOffset, hlOffset, rad * 0.05, 0, 0, rad);
-          sGrad.addColorStop(0, 'rgba(255, 255, 255, ' + Math.min(1, alpha * 1.15) + ')');
-          sGrad.addColorStop(0.52, 'rgba(226, 240, 255, ' + (alpha * 0.72) + ')');
-          sGrad.addColorStop(1, 'rgba(200, 225, 255, 0)');
-          ctx.fillStyle = sGrad;
-          ctx.beginPath();
-          ctx.arc(0, 0, rad, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-          return;
-        }
-
-        // 초점이 맞은 중경(0.42 <= z <= 0.80): 3D 기울기가 적용된 정교한 6각 얼음 눈결정
-        var tiltX = 0.45 + Math.abs(Math.cos(p.pitch)) * 0.55;
-        ctx.rotate(p.yaw);
-        ctx.scale(tiltX, 1);
-        var cAlpha = 0.55 + p.z * 0.4;
-        ctx.strokeStyle = 'rgba(255, 255, 255, ' + cAlpha + ')';
-        ctx.lineWidth = Math.max(0.9, p.size * 0.16);
-        ctx.lineCap = 'round';
-
-        var arm = p.size * 1.15;
-        for (var k = 0; k < 6; k++) {
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(0, -arm);
-          // 눈결정 잔가지
-          ctx.moveTo(0, -arm * 0.58);
-          ctx.lineTo(-arm * 0.26, -arm * 0.78);
-          ctx.moveTo(0, -arm * 0.58);
-          ctx.lineTo(arm * 0.26, -arm * 0.78);
-          ctx.stroke();
-          ctx.rotate(Math.PI / 3);
-        }
-        ctx.restore();
       }
 
-      // 2) 리얼 3D 벚꽃잎 (공중 텀블링 + 앞뒷면 광원 음영 + 끝단 꽃잎 홈)
-      function renderPetal3D(p, drawX, drawY) {
-        ctx.save();
-        ctx.translate(drawX, drawY);
-        ctx.rotate(p.yaw);
-
-        var flipY = Math.cos(p.pitch);
-        var flipX = 0.65 + Math.abs(Math.sin(p.roll)) * 0.35;
-        var absFlip = Math.max(0.14, Math.abs(flipY));
-        ctx.scale(flipX, absFlip);
-
-        var alpha = p.z > 0.84 ? 0.48 : (0.45 + p.z * 0.52);
-        ctx.globalAlpha = alpha;
-
-        var r = p.size;
-        var grad = ctx.createLinearGradient(-r * 0.5, -r, r * 0.6, r);
-        if (flipY >= 0) {
-          grad.addColorStop(0, p.pPalette.edge);
-          grad.addColorStop(0.55, p.pPalette.front);
-          grad.addColorStop(1, p.pPalette.back);
-        } else {
-          grad.addColorStop(0, p.pPalette.back);
-          grad.addColorStop(1, p.pPalette.front);
-        }
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        // 실제 벚꽃잎처럼 끝이 살짝 갈라진 하트형 곡선
-        ctx.moveTo(0, r);
-        ctx.bezierCurveTo(-r * 0.95, r * 0.35, -r * 0.85, -r * 0.75, -r * 0.22, -r);
-        ctx.lineTo(0, -r * 0.76);
-        ctx.lineTo(r * 0.22, -r);
-        ctx.bezierCurveTo(r * 0.85, -r * 0.75, r * 0.95, r * 0.35, 0, r);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      // 3) 리얼 3D 가을 단풍·낙엽 (3D 회전 + 잎맥 하이라이트)
-      function renderLeaf3D(p, drawX, drawY) {
-        ctx.save();
-        ctx.translate(drawX, drawY);
-        ctx.rotate(p.yaw);
-
-        var flipY = Math.cos(p.pitch);
-        var absFlip = Math.max(0.15, Math.abs(flipY));
-        ctx.scale(0.75 + Math.abs(Math.sin(p.roll)) * 0.25, absFlip);
-        ctx.globalAlpha = p.z > 0.85 ? 0.52 : (0.48 + p.z * 0.5);
-
-        var r = p.size;
-        var grad = ctx.createLinearGradient(-r, -r, r, r);
-        grad.addColorStop(0, flipY >= 0 ? p.lPalette.front : p.lPalette.back);
-        grad.addColorStop(1, flipY >= 0 ? p.lPalette.back : p.lPalette.front);
-        ctx.fillStyle = grad;
-
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 1.1);
-        ctx.quadraticCurveTo(r * 0.85, -r * 0.45, r * 0.55, r * 0.35);
-        ctx.quadraticCurveTo(r * 0.2, r * 0.95, 0, r * 1.05);
-        ctx.quadraticCurveTo(-r * 0.2, r * 0.95, -r * 0.55, r * 0.35);
-        ctx.quadraticCurveTo(-r * 0.85, -r * 0.45, 0, -r * 1.1);
-        ctx.fill();
-
-        // 중앙 잎맥으로 입체 디테일 부여
-        ctx.strokeStyle = p.lPalette.vein;
-        ctx.globalAlpha *= 0.55;
-        ctx.lineWidth = Math.max(0.7, r * 0.1);
-        ctx.beginPath();
-        ctx.moveTo(0, -r * 0.85);
-        ctx.lineTo(0, r * 1.2);
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      // 4) 리얼 3D 풍등·보케 및 여름 반딧불이 (다중 광원 코어 + 카메라 렌즈 보케 링)
-      function renderVolumetricOrb3D(p, drawX, drawY, isFirefly) {
-        ctx.save();
-        var pulse = 0.78 + Math.sin(p.swayPhase * 1.8) * 0.22;
-        var rad = p.size * (p.z > 0.8 ? 2.4 : 1.7);
-        var baseAlpha = (p.z > 0.8 ? 0.26 : (0.25 + p.z * 0.58)) * pulse;
-
-        var grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, rad);
-        if (isFirefly) {
-          grad.addColorStop(0, 'rgba(240, 253, 255, ' + Math.min(1, baseAlpha * 1.4) + ')');
-          grad.addColorStop(0.28, 'rgba(125, 211, 252, ' + (baseAlpha * 0.85) + ')');
-          grad.addColorStop(0.7, 'rgba(56, 189, 248, ' + (baseAlpha * 0.25) + ')');
-          grad.addColorStop(1, 'rgba(14, 165, 233, 0)');
-        } else {
-          grad.addColorStop(0, 'rgba(255, 251, 235, ' + Math.min(1, baseAlpha * 1.45) + ')');
-          grad.addColorStop(0.26, 'rgba(253, 224, 71, ' + (baseAlpha * 0.88) + ')');
-          grad.addColorStop(0.65, 'rgba(245, 158, 11, ' + (baseAlpha * 0.3) + ')');
-          grad.addColorStop(1, 'rgba(217, 119, 6, 0)');
-        }
-
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(drawX, drawY, rad, 0, Math.PI * 2);
-        ctx.fill();
-
-        // 근경 대형 아웃포커싱 보케에는 실제 카메라 조리개 링 테두리 효과를 살짝 추가
-        if (p.z > 0.78) {
-          ctx.strokeStyle = isFirefly
-            ? 'rgba(186, 230, 253, ' + (baseAlpha * 0.28) + ')'
-            : 'rgba(254, 240, 138, ' + (baseAlpha * 0.28) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(drawX, drawY, rad * 0.82, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      var windClock = 0;
-
-      function animate() {
+      function tick() {
         if (!document.hidden && width > 0 && height > 0) {
-          ctx.clearRect(0, 0, width, height);
-          windClock += 0.008;
+          clock += 0.009;
+          px += (targetPX - px) * 0.07;
+          py += (targetPY - py) * 0.07;
 
-          // 부드러운 시차 보간
-          parallaxX += (targetParallaxX - parallaxX) * 0.06;
-          parallaxY += (targetParallaxY - parallaxY) * 0.06;
-
-          // 자연풍 너울 (깊이 z가 클수록 바람 영향을 더 크게 받음)
-          var ambientGust = Math.sin(windClock) * 0.35 + Math.sin(windClock * 2.3) * 0.15;
-
-          // 0. 가장 깊은 배경 별빛 렌더링
-          for (var s = 0; s < stars.length; s++) {
-            var st = stars[s];
-            st.twinkle += st.speed;
-            var sAlpha = 0.15 + (Math.sin(st.twinkle) * 0.5 + 0.5) * 0.45;
-            var sx = st.rx * width - parallaxX * 0.15;
-            var sy = st.ry * height - parallaxY * 0.15;
-            ctx.fillStyle = 'rgba(255, 255, 255, ' + sAlpha + ')';
-            ctx.beginPath();
-            ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
-            ctx.fill();
+          if (horizonEl) {
+            horizonEl.style.transform = 'translate3d(' + (-px * 0.35).toFixed(1) + 'px, 0, 0)';
           }
 
-          // 1. Z축 깊이별 3D 파티클 렌더링
-          for (var i = 0; i < particles.length; i++) {
-            var p = particles[i];
-            var isUpward = (p.kind === 'lantern' || p.kind === 'firefly');
+          bCtx.clearRect(0, 0, width, height);
+          fCtx.clearRect(0, 0, width, height);
 
-            p.swayPhase += p.swaySpeed;
-            p.yaw += p.vYaw;
-            p.pitch += p.vPitch;
-            p.roll += p.vRoll;
-
-            var flutter = Math.sin(p.swayPhase) * (0.3 + p.z * 0.55);
-            p.x += p.vx + flutter + ambientGust * p.z;
-            p.y += p.vy;
-
-            var margin = p.size * 3.5 + 24;
-            if (!isUpward && p.y > height + margin) {
-              var nextDown = spawnParticle(false);
-              nextDown.z = p.z; // 정렬 순서 유지
-              particles[i] = nextDown;
-              continue;
-            }
-            if (isUpward && p.y < -margin) {
-              var nextUp = spawnParticle(false);
-              nextUp.z = p.z;
-              particles[i] = nextUp;
-              continue;
-            }
-            if (p.x > width + margin) p.x = -margin + 4;
-            if (p.x < -margin) p.x = width + margin - 4;
-
-            // Z 깊이에 비례한 3D 시차 좌표
-            var drawX = p.x + parallaxX * (p.z - 0.35);
-            var drawY = p.y + parallaxY * (p.z - 0.35);
-
-            if (p.kind === 'snow' || p.kind === 'xmas_snow') {
-              renderSnow3D(p, drawX, drawY);
-            } else if (p.kind === 'petal') {
-              renderPetal3D(p, drawX, drawY);
-            } else if (p.kind === 'leaf') {
-              renderLeaf3D(p, drawX, drawY);
-            } else if (p.kind === 'firefly') {
-              renderVolumetricOrb3D(p, drawX, drawY, true);
-            } else {
-              renderVolumetricOrb3D(p, drawX, drawY, false);
-            }
-          }
+          updateAndDraw(bCtx, backList, 0.9);
+          updateAndDraw(fCtx, frontList, 1.85);
         }
-        window.requestAnimationFrame(animate);
+        window.requestAnimationFrame(tick);
       }
-      window.requestAnimationFrame(animate);
+      window.requestAnimationFrame(tick);
+    }
+
+    /* PC 마우스 호버 3D 카드 틸트 & 광원 반사 */
+    function initCard3DTilt() {
+      if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+      var cards = document.querySelectorAll('.s-card');
+      for (var i = 0; i < cards.length; i++) {
+        (function (card) {
+          card.addEventListener('mousemove', function (e) {
+            var r = card.getBoundingClientRect();
+            var x = e.clientX - r.left;
+            var y = e.clientY - r.top;
+            var rx = ((y / r.height) - 0.5) * -7;
+            var ry = ((x / r.width) - 0.5) * 7;
+            card.style.setProperty('--gx', x + 'px');
+            card.style.setProperty('--gy', y + 'px');
+            card.style.transform = 'translateY(-6px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+          });
+          card.addEventListener('mouseleave', function () {
+            card.style.transform = '';
+          });
+        })(cards[i]);
+      }
     }
 
     document.addEventListener('DOMContentLoaded', function () {
@@ -913,7 +1033,8 @@
         pill.textContent = t.greeting;
         pill.style.display = 'inline-flex';
       }
-      startRealistic3DHeader(t.fx || 'snow');
+      initDual3DStage(t.fx || 'snow');
+      initCard3DTilt();
     });
   })();
 </script>
@@ -921,60 +1042,70 @@
 <body>
 
 <header>
-  <canvas id="header-fx" class="header-fx" aria-hidden="true"></canvas>
+  <div class="header-rays" aria-hidden="true"></div>
+  <canvas id="header-fx-back" class="header-fx-back" aria-hidden="true"></canvas>
+  <div id="header-horizon" class="header-horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path fill="rgba(255,255,255,0.06)" d="M0,64 C240,115 480,10 740,58 C1000,106 1220,24 1440,54 L1440,120 L0,120 Z"></path>
+      <path fill="rgba(255,255,255,0.11)" d="M0,88 C320,34 620,116 960,68 C1180,38 1330,78 1440,86 L1440,120 L0,120 Z"></path>
+    </svg>
+  </div>
   <div class="header-content">
     <div id="season-greeting" class="season-pill"></div>
     <h1>🌟 시니어 & 라이프 스마트 웹 포털</h1>
     <p>일상에 꼭 필요한 연령·복지 계산기부터 두뇌 건강 퍼즐, 7080 추억의 생활 도구와 생애주기별 연금·건강·보안 전문가 칼럼까지 한곳에서 무료로 이용하세요.</p>
   </div>
+  <canvas id="header-fx-front" class="header-fx-front" aria-hidden="true"></canvas>
 </header>
 
 <div class="container">
-  <h2 class="sec-title">🚀 바로 실행하는 5대 스마트 생활 도구 & 두뇌 게임</h2>
-  <div class="grid-services">
-    <div class="s-card">
-      <div>
-        <span class="s-badge" style="background:#dbeafe; color:#1e40af;">법률·행정 필수 도구</span>
-        <h3>🎂 통합 만 나이·띠 계산기</h3>
-        <p>생년월일 입력 한 번으로 법적 만 나이, 연 나이, 세는 나이, 12간지 띠 정보와 다음 생일 D-Day 및 연령별 시니어 복지 기준을 즉시 확인합니다.</p>
+  <div class="hero-section-box">
+    <h2 class="sec-title">🚀 바로 실행하는 5대 스마트 생활 도구 & 두뇌 게임</h2>
+    <div class="grid-services">
+      <div class="s-card">
+        <div>
+          <span class="s-badge" style="background:#dbeafe; color:#1e40af;">법률·행정 필수 도구</span>
+          <h3>🎂 통합 만 나이·띠 계산기</h3>
+          <p>생년월일 입력 한 번으로 법적 만 나이, 연 나이, 세는 나이, 12간지 띠 정보와 다음 생일 D-Day 및 연령별 시니어 복지 기준을 즉시 확인합니다.</p>
+        </div>
+        <a class="s-btn" href="https://smartlifekr.com/age-calculator/">나이 계산기 바로가기 👉</a>
       </div>
-      <a class="s-btn" href="https://smartlifekr.com/age-calculator/">나이 계산기 바로가기 👉</a>
-    </div>
 
-    <div class="s-card">
-      <div>
-        <span class="s-badge" style="background:#fef3c7; color:#92400e;">카톡 안부·소통 도구</span>
-        <h3>🌅 오늘의 아침 인사말 & 명언 카드</h3>
-        <p>요일별·계절별 따뜻한 아침 안부 편지와 건강 명언을 버튼 한 번으로 복사하여 카카오톡 단톡방과 지인들에게 바로 전송할 수 있습니다.</p>
+      <div class="s-card">
+        <div>
+          <span class="s-badge" style="background:#fef3c7; color:#92400e;">카톡 안부·소통 도구</span>
+          <h3>🌅 오늘의 아침 인사말 & 명언 카드</h3>
+          <p>요일별·계절별 따뜻한 아침 안부 편지와 건강 명언을 버튼 한 번으로 복사하여 카카오톡 단톡방과 지인들에게 바로 전송할 수 있습니다.</p>
+        </div>
+        <a class="s-btn" style="background:#d97706;" href="https://smartlifekr.com/morning-card/">인사말 카드 보내기 👉</a>
       </div>
-      <a class="s-btn" style="background:#d97706;" href="https://smartlifekr.com/morning-card/">인사말 카드 보내기 👉</a>
-    </div>
 
-    <div class="s-card">
-      <div>
-        <span class="s-badge" style="background:#ffe4e6; color:#be123c;">음악 치료·힐링 테스트</span>
-        <h3>🎤 나의 트로트 감성 & 명곡 찾기</h3>
-        <p>5가지 간단한 음악 취향 질문으로 알아보는 나의 트로트 성향 분석! 내 마음에 찰떡궁합인 힐링 명곡 추천과 음악 뇌과학 정보를 확인하세요.</p>
+      <div class="s-card">
+        <div>
+          <span class="s-badge" style="background:#ffe4e6; color:#be123c;">음악 치료·힐링 테스트</span>
+          <h3>🎤 나의 트로트 감성 & 명곡 찾기</h3>
+          <p>5가지 간단한 음악 취향 질문으로 알아보는 나의 트로트 성향 분석! 내 마음에 찰떡궁합인 힐링 명곡 추천과 음악 뇌과학 정보를 확인하세요.</p>
+        </div>
+        <a class="s-btn" style="background:#e11d48;" href="https://smartlifekr.com/trot-test/">트로트 테스트 시작 👉</a>
       </div>
-      <a class="s-btn" style="background:#e11d48;" href="https://smartlifekr.com/trot-test/">트로트 테스트 시작 👉</a>
-    </div>
 
-    <div class="s-card">
-      <div>
-        <span class="s-badge" style="background:#dcfce7; color:#15803d;">회상 요법·기억력 퀴즈</span>
-        <h3>🏫 7080 그때 그 시절 추억 퀴즈</h3>
-        <p>양은 도시락, 공중전화 토큰 등 정겨운 1970~80년대 생활 상식을 맞히며 뇌 해마를 자극하고 나의 기억력 나이를 점검하는 두뇌 활력 퀴즈입니다.</p>
+      <div class="s-card">
+        <div>
+          <span class="s-badge" style="background:#dcfce7; color:#15803d;">회상 요법·기억력 퀴즈</span>
+          <h3>🏫 7080 그때 그 시절 추억 퀴즈</h3>
+          <p>양은 도시락, 공중전화 토큰 등 정겨운 1970~80년대 생활 상식을 맞히며 뇌 해마를 자극하고 나의 기억력 나이를 점검하는 두뇌 활력 퀴즈입니다.</p>
+        </div>
+        <a class="s-btn" style="background:#16a34a;" href="https://smartlifekr.com/memory-quiz/">추억의 퀴즈 풀기 👉</a>
       </div>
-      <a class="s-btn" style="background:#16a34a;" href="https://smartlifekr.com/memory-quiz/">추억의 퀴즈 풀기 👉</a>
-    </div>
 
-    <div class="s-card">
-      <div>
-        <span class="s-badge" style="background:#f3e8ff; color:#6b21a8;">공간지각·두뇌 트레이닝</span>
-        <h3>🎮 도형 머지(Merge) 물리 퍼즐</h3>
-        <p>같은 모양의 도형을 떨어뜨려 더 큰 도형으로 합쳐 나가는 두뇌 회전 퍼즐 게임입니다. 전두엽과 두정엽을 자극하는 일일 두뇌 운동을 즐겨보세요.</p>
+      <div class="s-card">
+        <div>
+          <span class="s-badge" style="background:#f3e8ff; color:#6b21a8;">공간지각·두뇌 트레이닝</span>
+          <h3>🎮 도형 머지(Merge) 물리 퍼즐</h3>
+          <p>같은 모양의 도형을 떨어뜨려 더 큰 도형으로 합쳐 나가는 두뇌 회전 퍼즐 게임입니다. 전두엽과 두정엽을 자극하는 일일 두뇌 운동을 즐겨보세요.</p>
+        </div>
+        <a class="s-btn" style="background:#7c3aed;" href="https://smartlifekr.com/merge-game/">두뇌 퍼즐 게임 시작 👉</a>
       </div>
-      <a class="s-btn" style="background:#7c3aed;" href="https://smartlifekr.com/merge-game/">두뇌 퍼즐 게임 시작 👉</a>
     </div>
   </div>
 
