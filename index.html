@@ -41,20 +41,34 @@
     transition: background-color 0.3s ease;
   }
   header {
+    position: relative;
+    overflow: hidden;
     background: var(--header-grad);
     color: #ffffff;
-    padding: 46px 20px;
+    padding: 48px 20px;
     text-align: center;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+  }
+  .header-fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .header-content {
+    position: relative;
+    z-index: 2;
   }
   .season-pill {
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.15);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.26);
     font-size: 13.5px;
     font-weight: 600;
     padding: 5px 15px;
@@ -68,6 +82,7 @@
     font-weight: 800;
     margin: 0 0 12px;
     letter-spacing: -0.025em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
   }
   header p {
     font-size: 16.5px;
@@ -75,6 +90,7 @@
     max-width: 720px;
     margin: 0 auto;
     line-height: 1.7;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.15);
   }
   .container {
     max-width: 1020px;
@@ -284,6 +300,7 @@
         badgeText: '#881337',
         badgeBorder: '#fbcfe8',
         footerBg: '#1c1926',
+        fx: 'lantern',
         greeting: '🧧 설 명절 특별 테마 · 새해 복 많이 받으시고 늘 건강하세요'
       },
       chuseok: {
@@ -297,6 +314,7 @@
         badgeText: '#92400e',
         badgeBorder: '#fde68a',
         footerBg: '#1c1917',
+        fx: 'lantern',
         greeting: '🌕 한가위 명절 테마 · 보름달처럼 넉넉하고 평안한 추석 보내세요'
       },
       christmas: {
@@ -310,6 +328,7 @@
         badgeText: '#166534',
         badgeBorder: '#bbf7d0',
         footerBg: '#0c2118',
+        fx: 'xmas_snow',
         greeting: '🎄 성탄절 특별 테마 · 가족과 함께 따뜻하고 행복한 성탄절 보내세요'
       },
       yearend: {
@@ -323,6 +342,7 @@
         badgeText: '#3730a3',
         badgeBorder: '#c7d2fe',
         footerBg: '#0f172a',
+        fx: 'lantern',
         greeting: '🌅 송년·새해맞이 테마 · 한 해를 따뜻하게 마무리하고 복된 새해 맞이하세요'
       },
       spring: {
@@ -336,7 +356,8 @@
         badgeText: '#065f46',
         badgeBorder: '#a7f3d0',
         footerBg: '#0d241f',
-        greeting: '🌱 화사한 봄 시즌 · 활기찬 봄날 건강한 하루 보내세요'
+        fx: 'petal',
+        greeting: '🌸 화사한 봄 시즌 · 흩날리는 봄꽃처럼 활기찬 하루 보내세요'
       },
       summer: {
         bgPage: '#f4f9fd',
@@ -349,6 +370,7 @@
         badgeText: '#075985',
         badgeBorder: '#bae6fd',
         footerBg: '#081e33',
+        fx: 'firefly',
         greeting: '🌊 시원한 여름 시즌 · 무더위 속 수분 보충과 건강 유의하세요'
       },
       autumn: {
@@ -362,6 +384,7 @@
         badgeText: '#9a3412',
         badgeBorder: '#fed7aa',
         footerBg: '#1f140f',
+        fx: 'leaf',
         greeting: '🍁 깊어가는 가을 시즌 · 환절기 일교차에 건강 유의하세요'
       },
       winter: {
@@ -375,12 +398,12 @@
         badgeText: '#1e40af',
         badgeBorder: '#dbeafe',
         footerBg: '#0f172a',
+        fx: 'snow',
         greeting: '❄️ 포근한 겨울 시즌 · 추운 날씨에 체온 유지와 건강 챙기세요'
       }
     };
 
     function detectThemeKey() {
-      // 미리보기 테스트용 파라미터 지원 (예: ?theme=christmas)
       try {
         var preview = new URLSearchParams(window.location.search).get('theme');
         if (preview && THEMES[preview]) return preview;
@@ -390,7 +413,6 @@
       var sMonth = now.getMonth() + 1;
       var sDay = now.getDate();
 
-      // 1. 음력 명절 자동 감지 (설날·추석)
       try {
         var parts = new Intl.DateTimeFormat('en-u-ca-chinese', {
           month: 'numeric',
@@ -414,11 +436,9 @@
         }
       } catch (e) {}
 
-      // 2. 양력 기념일 감지 (크리스마스 / 연말·신정)
       if (sMonth === 12 && sDay >= 20 && sDay <= 25) return 'christmas';
       if ((sMonth === 12 && sDay >= 26) || (sMonth === 1 && sDay <= 3)) return 'yearend';
 
-      // 3. 평상시 사계절 기본 테마
       if (sMonth >= 3 && sMonth <= 5) return 'spring';
       if (sMonth >= 6 && sMonth <= 8) return 'summer';
       if (sMonth >= 9 && sMonth <= 11) return 'autumn';
@@ -439,12 +459,173 @@
     root.setProperty('--badge-border', t.badgeBorder);
     root.setProperty('--footer-bg', t.footerBg);
 
+    function startHeaderAnimation(fxType) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      var canvas = document.getElementById('header-fx');
+      var header = canvas ? canvas.parentElement : null;
+      if (!canvas || !header || !canvas.getContext) return;
+
+      var ctx = canvas.getContext('2d');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var width = 0;
+      var height = 0;
+      var particles = [];
+
+      function resize() {
+        width = header.clientWidth;
+        height = header.clientHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      var count = width < 640 ? 22 : 36;
+      var petalColors = ['#ffd6e0', '#fbcfe8', '#ffe4e6', '#ffffff'];
+      var leafColors = ['#fb923c', '#f59e0b', '#ef4444', '#fcd34d'];
+
+      function createParticle(randomY) {
+        var isUpward = fxType === 'lantern' || fxType === 'firefly';
+        return {
+          x: Math.random() * (width || 800),
+          y: randomY ? Math.random() * (height || 220) : (isUpward ? (height + 12) : -12),
+          r: fxType === 'petal' || fxType === 'leaf'
+            ? 4.5 + Math.random() * 4.5
+            : 1.8 + Math.random() * 3.2,
+          vy: isUpward
+            ? -(0.25 + Math.random() * 0.45)
+            : (0.45 + Math.random() * 0.75),
+          vx: (fxType === 'petal' || fxType === 'leaf')
+            ? (0.35 + Math.random() * 0.55)
+            : (-0.25 + Math.random() * 0.5),
+          phase: Math.random() * Math.PI * 2,
+          sway: 0.012 + Math.random() * 0.02,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (-0.025 + Math.random() * 0.05),
+          alpha: 0.35 + Math.random() * 0.5,
+          isGold: fxType === 'xmas_snow' && Math.random() < 0.24,
+          color: fxType === 'petal'
+            ? petalColors[Math.floor(Math.random() * petalColors.length)]
+            : leafColors[Math.floor(Math.random() * leafColors.length)]
+        };
+      }
+
+      for (var i = 0; i < count; i++) {
+        particles.push(createParticle(true));
+      }
+
+      function drawSnowflake(p) {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        if (p.isGold) {
+          var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+          grad.addColorStop(0, '#fef08a');
+          grad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -p.r);
+        ctx.bezierCurveTo(p.r * 0.9, -p.r * 0.5, p.r * 0.8, p.r * 0.8, 0, p.r);
+        ctx.bezierCurveTo(-p.r * 0.8, p.r * 0.8, -p.r * 0.9, -p.r * 0.5, 0, -p.r);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawLeaf(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGlow(p, coreColor, edgeColor) {
+        ctx.save();
+        var pulse = 0.75 + Math.sin(p.phase * 1.5) * 0.25;
+        ctx.globalAlpha = p.alpha * pulse;
+        var rad = p.r * 2.6;
+        var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+        grad.addColorStop(0, coreColor);
+        grad.addColorStop(1, edgeColor);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function step() {
+        if (!document.hidden && width > 0 && height > 0) {
+          ctx.clearRect(0, 0, width, height);
+          var isUpward = fxType === 'lantern' || fxType === 'firefly';
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.phase += p.sway;
+            p.rot += p.vRot;
+            p.x += p.vx + Math.sin(p.phase) * 0.35;
+            p.y += p.vy;
+
+            if (!isUpward && p.y > height + 14) {
+              particles[i] = createParticle(false);
+              continue;
+            }
+            if (isUpward && p.y < -14) {
+              particles[i] = createParticle(false);
+              continue;
+            }
+            if (p.x > width + 16) p.x = -14;
+            if (p.x < -16) p.x = width + 14;
+
+            if (fxType === 'snow' || fxType === 'xmas_snow') {
+              drawSnowflake(p);
+            } else if (fxType === 'petal') {
+              drawPetal(p);
+            } else if (fxType === 'leaf') {
+              drawLeaf(p);
+            } else if (fxType === 'firefly') {
+              drawGlow(p, '#bae6fd', 'rgba(186, 230, 253, 0)');
+            } else {
+              drawGlow(p, '#fde68a', 'rgba(251, 191, 36, 0)');
+            }
+          }
+        }
+        window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+    }
+
     document.addEventListener('DOMContentLoaded', function () {
       var pill = document.getElementById('season-greeting');
       if (pill && t.greeting) {
         pill.textContent = t.greeting;
         pill.style.display = 'inline-flex';
       }
+      startHeaderAnimation(t.fx || 'snow');
     });
   })();
 </script>
@@ -452,9 +633,12 @@
 <body>
 
 <header>
-  <div id="season-greeting" class="season-pill"></div>
-  <h1>🌟 시니어 & 라이프 스마트 웹 포털</h1>
-  <p>일상에 꼭 필요한 연령·복지 계산기부터 두뇌 건강 퍼즐, 7080 추억의 생활 도구와 생애주기별 연금·건강·보안 전문가 칼럼까지 한곳에서 무료로 이용하세요.</p>
+  <canvas id="header-fx" class="header-fx" aria-hidden="true"></canvas>
+  <div class="header-content">
+    <div id="season-greeting" class="season-pill"></div>
+    <h1>🌟 시니어 & 라이프 스마트 웹 포털</h1>
+    <p>일상에 꼭 필요한 연령·복지 계산기부터 두뇌 건강 퍼즐, 7080 추억의 생활 도구와 생애주기별 연금·건강·보안 전문가 칼럼까지 한곳에서 무료로 이용하세요.</p>
+  </div>
 </header>
 
 <div class="container">
