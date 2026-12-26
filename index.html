@@ -10,180 +10,449 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4970826371996884" crossorigin="anonymous"></script>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
 <style>
-  * { box-sizing: border-box; }
+  :root {
+    --bg-page: #f8fafc;
+    --header-grad: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    --header-sub: #cbd5e1;
+    --accent-main: #1e3a5f;
+    --accent-hover: #1d4ed8;
+    --btn-bg: #1e293b;
+    --badge-bg: #eff6ff;
+    --badge-text: #1e40af;
+    --badge-border: #dbeafe;
+    --footer-bg: #0f172a;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  body, h1, h2, h3, h4, p, a, span, div, li {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   body {
     font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
-    background-color: #f3f4f6;
-    color: #1f2937;
+    background-color: var(--bg-page);
+    color: #1e293b;
     margin: 0;
     padding: 0;
-    line-height: 1.8;
+    line-height: 1.75;
+    letter-spacing: -0.015em;
+    transition: background-color 0.3s ease;
   }
   header {
-    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    background: var(--header-grad);
     color: #ffffff;
-    padding: 42px 20px;
+    padding: 46px 20px;
     text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+  }
+  .season-pill {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 5px 15px;
+    border-radius: 999px;
+    margin: 0 auto 14px;
+    width: fit-content;
+    backdrop-filter: blur(4px);
   }
   header h1 {
     font-size: 30px;
     font-weight: 800;
-    margin: 0 0 10px;
-    word-break: keep-all;
+    margin: 0 0 12px;
+    letter-spacing: -0.025em;
   }
   header p {
-    font-size: 17px;
-    color: #e0e7ff;
+    font-size: 16.5px;
+    color: var(--header-sub);
     max-width: 720px;
     margin: 0 auto;
-    word-break: keep-all;
+    line-height: 1.7;
   }
   .container {
-    max-width: 960px;
+    max-width: 1020px;
     margin: 0 auto;
-    padding: 30px 18px;
+    padding: 36px 20px;
   }
   .sec-title {
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 800;
-    color: #111827;
-    margin: 15px 0 18px;
-    padding-left: 12px;
-    border-left: 5px solid #1d4ed8;
+    color: #0f172a;
+    margin: 16px 0 20px;
+    padding-left: 13px;
+    border-left: 4px solid var(--accent-main);
+    letter-spacing: -0.02em;
   }
+
+  /* 5대 스마트 도구 그리드: PC 2+3 벤토 대칭 배치 */
   .grid-services {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 18px;
-    margin-bottom: 45px;
+    gap: 20px;
+    margin-bottom: 50px;
   }
+  @media (min-width: 860px) {
+    .grid-services {
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .grid-services > .s-card:nth-child(1),
+    .grid-services > .s-card:nth-child(2) {
+      grid-column: span 3;
+    }
+    .grid-services > .s-card:nth-child(3),
+    .grid-services > .s-card:nth-child(4),
+    .grid-services > .s-card:nth-child(5) {
+      grid-column: span 2;
+    }
+  }
+
   .s-card {
     background: #ffffff;
     border-radius: 16px;
-    padding: 24px 22px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    border: 1px solid #e5e7eb;
+    padding: 26px 22px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    border: 1px solid #e2e8f0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    transition: transform 0.15s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
   .s-card:hover {
-    transform: translateY(-4px);
-    border-color: #93c5fd;
+    transform: translateY(-3px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   }
   .s-badge {
     display: inline-block;
-    font-size: 13px;
-    font-weight: 800;
-    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 11px;
     border-radius: 20px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     width: fit-content;
   }
+  .s-card .s-badge {
+    background: var(--badge-bg) !important;
+    color: var(--badge-text) !important;
+    border: 1px solid var(--badge-border);
+  }
   .s-card h3 {
-    font-size: 20px;
+    font-size: 19px;
+    font-weight: 800;
     margin: 0 0 10px;
-    color: #111827;
+    color: #0f172a;
+    letter-spacing: -0.025em;
   }
   .s-card p {
     font-size: 15px;
-    color: #4b5563;
-    margin: 0 0 18px;
-    word-break: keep-all;
+    color: #475569;
+    margin: 0 0 20px;
+    line-height: 1.65;
   }
   .s-btn {
     display: block;
     text-align: center;
-    padding: 13px;
-    background: #1d4ed8;
-    color: #ffffff;
+    padding: 13px 16px;
+    margin-top: auto;
+    background: var(--btn-bg) !important;
+    color: #ffffff !important;
     text-decoration: none;
     font-weight: 700;
-    font-size: 16px;
+    font-size: 15.5px;
     border-radius: 10px;
+    transition: background-color 0.2s ease;
   }
+  .s-btn:hover {
+    background: var(--accent-hover) !important;
+  }
+
+  /* 심층 칼럼 아카이브 */
   .column-list {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    margin-bottom: 45px;
+    margin-bottom: 50px;
   }
   .col-item {
     background: #ffffff;
     border-radius: 14px;
-    padding: 24px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    padding: 24px 26px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--accent-main);
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.03);
     display: flex;
     flex-direction: column;
     gap: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .col-item:hover {
+    border-left-color: var(--accent-hover);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+  }
+  .col-item .s-badge {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border: 1px solid #e2e8f0;
   }
   .col-item h3 {
     margin: 0;
-    font-size: 20px;
+    font-size: 19.5px;
+    letter-spacing: -0.02em;
   }
   .col-item h3 a {
-    color: #1e3a8a;
+    color: #0f172a;
     text-decoration: none;
   }
   .col-item h3 a:hover {
+    color: var(--accent-hover);
     text-decoration: underline;
   }
   .col-item p {
     margin: 0;
     font-size: 15.5px;
-    color: #4b5563;
-    word-break: keep-all;
+    color: #475569;
   }
   .col-link {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
-    color: #1d4ed8;
+    color: var(--badge-text);
     text-decoration: none;
     align-self: flex-start;
   }
+  .col-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  /* 하단 요약 브리핑 */
   .article-card {
     background: #ffffff;
     border-radius: 16px;
-    padding: 32px 26px;
+    padding: 30px 26px;
     margin-bottom: 28px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    border: 1px solid #e2e8f0;
   }
   .article-card h2 {
-    font-size: 22px;
-    color: #1e3a8a;
+    font-size: 20.5px;
+    color: #0f172a;
     margin-top: 0;
     padding-bottom: 12px;
-    border-bottom: 2px solid #f3f4f6;
+    border-bottom: 1px solid #e2e8f0;
   }
   .article-card h3 {
     font-size: 18px;
-    color: #111827;
+    color: #0f172a;
     margin-top: 24px;
   }
   .article-card p, .article-card li {
     font-size: 15.5px;
-    color: #374151;
-    word-break: keep-all;
+    color: #334155;
+    margin-bottom: 0;
   }
+
   footer {
-    background: #111827;
-    color: #9ca3af;
-    padding: 35px 20px;
+    background: var(--footer-bg);
+    color: #94a3b8;
+    padding: 38px 20px;
     font-size: 14px;
     margin-top: 50px;
   }
   .footer-inner {
-    max-width: 960px;
+    max-width: 1020px;
     margin: 0 auto;
   }
 </style>
+<script>
+  (function () {
+    var THEMES = {
+      seollal: {
+        bgPage: '#fdfbf7',
+        headerGrad: 'linear-gradient(135deg, #1f2438 0%, #582838 100%)',
+        headerSub: '#f3e8ee',
+        accentMain: '#582838',
+        accentHover: '#881337',
+        btnBg: '#292536',
+        badgeBg: '#fdf2f4',
+        badgeText: '#881337',
+        badgeBorder: '#fbcfe8',
+        footerBg: '#1c1926',
+        greeting: '🧧 설 명절 특별 테마 · 새해 복 많이 받으시고 늘 건강하세요'
+      },
+      chuseok: {
+        bgPage: '#fcfaf5',
+        headerGrad: 'linear-gradient(135deg, #1c1917 0%, #6d3b14 100%)',
+        headerSub: '#fde68a',
+        accentMain: '#78350f',
+        accentHover: '#b45309',
+        btnBg: '#292524',
+        badgeBg: '#fffbeb',
+        badgeText: '#92400e',
+        badgeBorder: '#fde68a',
+        footerBg: '#1c1917',
+        greeting: '🌕 한가위 명절 테마 · 보름달처럼 넉넉하고 평안한 추석 보내세요'
+      },
+      christmas: {
+        bgPage: '#f9fbf9',
+        headerGrad: 'linear-gradient(135deg, #0f291e 0%, #1e4d38 65%, #5c1d24 100%)',
+        headerSub: '#dcfce7',
+        accentMain: '#164e35',
+        accentHover: '#991b1b',
+        btnBg: '#143d2b',
+        badgeBg: '#f0fdf4',
+        badgeText: '#166534',
+        badgeBorder: '#bbf7d0',
+        footerBg: '#0c2118',
+        greeting: '🎄 성탄절 특별 테마 · 가족과 함께 따뜻하고 행복한 성탄절 보내세요'
+      },
+      yearend: {
+        bgPage: '#fafaf9',
+        headerGrad: 'linear-gradient(135deg, #0f172a 0%, #2e235c 100%)',
+        headerSub: '#e0e7ff',
+        accentMain: '#312e81',
+        accentHover: '#4338ca',
+        btnBg: '#1e1b4b',
+        badgeBg: '#eef2ff',
+        badgeText: '#3730a3',
+        badgeBorder: '#c7d2fe',
+        footerBg: '#0f172a',
+        greeting: '🌅 송년·새해맞이 테마 · 한 해를 따뜻하게 마무리하고 복된 새해 맞이하세요'
+      },
+      spring: {
+        bgPage: '#f6faf8',
+        headerGrad: 'linear-gradient(135deg, #112e28 0%, #1f5c4e 100%)',
+        headerSub: '#d1fae5',
+        accentMain: '#1f5c4e',
+        accentHover: '#0f766e',
+        btnBg: '#163e35',
+        badgeBg: '#ecfdf5',
+        badgeText: '#065f46',
+        badgeBorder: '#a7f3d0',
+        footerBg: '#0d241f',
+        greeting: '🌱 화사한 봄 시즌 · 활기찬 봄날 건강한 하루 보내세요'
+      },
+      summer: {
+        bgPage: '#f4f9fd',
+        headerGrad: 'linear-gradient(135deg, #0a2540 0%, #0369a1 100%)',
+        headerSub: '#e0f2fe',
+        accentMain: '#075985',
+        accentHover: '#0284c7',
+        btnBg: '#0f3454',
+        badgeBg: '#f0f9ff',
+        badgeText: '#075985',
+        badgeBorder: '#bae6fd',
+        footerBg: '#081e33',
+        greeting: '🌊 시원한 여름 시즌 · 무더위 속 수분 보충과 건강 유의하세요'
+      },
+      autumn: {
+        bgPage: '#faf7f4',
+        headerGrad: 'linear-gradient(135deg, #271a14 0%, #633722 100%)',
+        headerSub: '#fed7aa',
+        accentMain: '#633722',
+        accentHover: '#9a3412',
+        btnBg: '#36231a',
+        badgeBg: '#fff7ed',
+        badgeText: '#9a3412',
+        badgeBorder: '#fed7aa',
+        footerBg: '#1f140f',
+        greeting: '🍁 깊어가는 가을 시즌 · 환절기 일교차에 건강 유의하세요'
+      },
+      winter: {
+        bgPage: '#f8fafc',
+        headerGrad: 'linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)',
+        headerSub: '#cbd5e1',
+        accentMain: '#1e3a5f',
+        accentHover: '#1d4ed8',
+        btnBg: '#1e293b',
+        badgeBg: '#eff6ff',
+        badgeText: '#1e40af',
+        badgeBorder: '#dbeafe',
+        footerBg: '#0f172a',
+        greeting: '❄️ 포근한 겨울 시즌 · 추운 날씨에 체온 유지와 건강 챙기세요'
+      }
+    };
+
+    function detectThemeKey() {
+      // 미리보기 테스트용 파라미터 지원 (예: ?theme=christmas)
+      try {
+        var preview = new URLSearchParams(window.location.search).get('theme');
+        if (preview && THEMES[preview]) return preview;
+      } catch (e) {}
+
+      var now = new Date();
+      var sMonth = now.getMonth() + 1;
+      var sDay = now.getDate();
+
+      // 1. 음력 명절 자동 감지 (설날·추석)
+      try {
+        var parts = new Intl.DateTimeFormat('en-u-ca-chinese', {
+          month: 'numeric',
+          day: 'numeric'
+        }).formatToParts(now);
+        var mRaw = '';
+        var dRaw = '';
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === 'month') mRaw = parts[i].value;
+          if (parts[i].type === 'day') dRaw = parts[i].value;
+        }
+        var isLeap = mRaw.indexOf('bis') !== -1;
+        var lMonth = parseInt(mRaw, 10);
+        var lDay = parseInt(dRaw, 10);
+
+        if ((lMonth === 12 && lDay >= 28) || (!isLeap && lMonth === 1 && lDay <= 3)) {
+          return 'seollal';
+        }
+        if (!isLeap && lMonth === 8 && lDay >= 13 && lDay <= 17) {
+          return 'chuseok';
+        }
+      } catch (e) {}
+
+      // 2. 양력 기념일 감지 (크리스마스 / 연말·신정)
+      if (sMonth === 12 && sDay >= 20 && sDay <= 25) return 'christmas';
+      if ((sMonth === 12 && sDay >= 26) || (sMonth === 1 && sDay <= 3)) return 'yearend';
+
+      // 3. 평상시 사계절 기본 테마
+      if (sMonth >= 3 && sMonth <= 5) return 'spring';
+      if (sMonth >= 6 && sMonth <= 8) return 'summer';
+      if (sMonth >= 9 && sMonth <= 11) return 'autumn';
+      return 'winter';
+    }
+
+    var activeKey = detectThemeKey();
+    var t = THEMES[activeKey] || THEMES.winter;
+    var root = document.documentElement.style;
+    root.setProperty('--bg-page', t.bgPage);
+    root.setProperty('--header-grad', t.headerGrad);
+    root.setProperty('--header-sub', t.headerSub);
+    root.setProperty('--accent-main', t.accentMain);
+    root.setProperty('--accent-hover', t.accentHover);
+    root.setProperty('--btn-bg', t.btnBg);
+    root.setProperty('--badge-bg', t.badgeBg);
+    root.setProperty('--badge-text', t.badgeText);
+    root.setProperty('--badge-border', t.badgeBorder);
+    root.setProperty('--footer-bg', t.footerBg);
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var pill = document.getElementById('season-greeting');
+      if (pill && t.greeting) {
+        pill.textContent = t.greeting;
+        pill.style.display = 'inline-flex';
+      }
+    });
+  })();
+</script>
 </head>
 <body>
 
 <header>
+  <div id="season-greeting" class="season-pill"></div>
   <h1>🌟 시니어 & 라이프 스마트 웹 포털</h1>
   <p>일상에 꼭 필요한 연령·복지 계산기부터 두뇌 건강 퍼즐, 7080 추억의 생활 도구와 생애주기별 연금·건강·보안 전문가 칼럼까지 한곳에서 무료로 이용하세요.</p>
 </header>
@@ -287,7 +556,7 @@
   <div class="footer-inner">
     <p><strong>[개인정보처리방침 및 이용약관 안내]</strong></p>
     <p>본 웹사이트(smartlifekr.com 및 하위 서비스·칼럼 페이지)는 이용자의 어떠한 개인정보(이름, 주민등록번호, 연락처 등)도 서버에 수집하거나 저장하지 않으며, 모든 계산과 퀴즈·게임 로직은 이용자의 웹 브라우저 내에서만 안전하게 처리됩니다. 본 사이트는 무료 콘텐츠 운영을 위해 Google AdSense 광고 프로그램을 사용하며, 구글을 포함한 제3자 광고 사업자는 이용자의 브라우저 쿠키(Cookie)를 사용해 맞춤형 광고를 게재할 수 있습니다. 이용자는 언제든지 브라우저 설정을 통해 쿠키 사용을 거부할 수 있습니다.</p>
-    <p style="margin-top: 15px; color: #6b7280;">© 2026 Senior & Life Smart Portal (smartlifekr.com). All rights reserved.</p>
+    <p style="margin-top: 15px; color: #64748b;">© 2026 Senior & Life Smart Portal (smartlifekr.com). All rights reserved.</p>
   </div>
 </footer>
 
